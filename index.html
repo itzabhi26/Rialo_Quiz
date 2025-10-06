@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rialo IQ Quiz</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: url('https://images.unsplash.com/photo-1535223289827-42f1e9919769') no-repeat center center/cover;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      backdrop-filter: blur(6px);
+    }
+    .logo {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      border-radius: 20px;
+      margin-bottom: 15px;
+      background: rgba(255,255,255,0.1);
+      padding: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+    .quiz-container {
+      background: rgba(0,0,0,0.5);
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+    .question {
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+    }
+    .options button {
+      display: block;
+      background: #1e3c72;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      margin: 8px auto;
+      border-radius: 10px;
+      width: 100%;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .options button:hover {
+      background: #2a5298;
+    }
+    .next-btn {
+      background: #00c6ff;
+      border: none;
+      color: #000;
+      font-weight: bold;
+      padding: 10px 20px;
+      border-radius: 10px;
+      margin-top: 15px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .next-btn:hover {
+      background: #7de2fc;
+    }
+    .score {
+      font-size: 1.4rem;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <img src="qbjSWMDP_400x400.jpg" alt="Rialo Logo" class="logo" />
+  <div class="quiz-container">
+    <h1>Rialo IQ Quiz 🌐</h1>
+    <div id="quiz">
+      <div class="question" id="question"></div>
+      <div class="options" id="options"></div>
+      <button class="next-btn" id="nextBtn">Next</button>
+      <div class="score" id="score"></div>
+    </div>
+  </div>
+
+  <script>
+    const quizData = [
+      { question: "What is the main goal of Rialo?", options: ["Build meme platforms", "Connect real-world data directly to the internet", "Create new blockchains", "Store NFTs"], answer: 1 },
+      { question: "What does 'Build here. Ship anywhere.' mean in Rialo’s vision?", options: ["Build apps that only work on one network", "Create global apps without limits", "Use heavy middleware systems", "Focus only on test networks"], answer: 1 },
+      { question: "Which core value does Rialo focus on most?", options: ["Privacy and real-world speed", "Social trends", "Meme marketing", "Token trading"], answer: 0 },
+      { question: "What problem does Rialo try to solve?", options: ["Slow app communication and dependency on middleware", "Lack of NFTs", "Expensive advertisements", "Gaming network lag"], answer: 0 },
+      { question: "What makes Rialo apps different?", options: ["They use real-world data and communicate natively", "They only run offline", "They need multiple third-party tools", "They are only for gaming"], answer: 0 },
+      { question: "Which statement best describes 'Secure by Default'?", options: ["Users don’t need wallets or complex setups", "Users share passwords openly", "Everything is stored publicly", "Apps can skip security"], answer: 0 },
+      { question: "Rialo helps builders to _____", options: ["Create fast, connected real-world apps", "Focus only on UI design", "Avoid using code", "Launch meme pages"], answer: 0 },
+      { question: "Why does Rialo reduce middleware layers?", options: ["To make apps faster and more reliable", "To increase cost", "To slow communication", "To add more APIs"], answer: 0 },
+      { question: "In Rialo’s ecosystem, data moves with _____", options: ["Real-world speed", "High delay", "Manual transfer", "Offline syncing"], answer: 0 },
+      { question: "What kind of developers is Rialo looking for?", options: ["Builders who solve real-world problems through code", "Only artists", "Only marketers", "None of these"], answer: 0 }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById('question');
+    const optionsEl = document.getElementById('options');
+    const nextBtn = document.getElementById('nextBtn');
+    const scoreEl = document.getElementById('score');
+
+    function loadQuestion() {
+      const q = quizData[currentQuestion];
+      questionEl.textContent = q.question;
+      optionsEl.innerHTML = '';
+      q.options.forEach((opt, index) => {
+        const btn = document.createElement('button');
+        btn.textContent = opt;
+        btn.onclick = () => selectAnswer(index);
+        optionsEl.appendChild(btn);
+      });
+      nextBtn.disabled = true;
+    }
+
+    function selectAnswer(selected) {
+      const correct = quizData[currentQuestion].answer;
+      if (selected === correct) {
+        score++;
+      }
+      nextBtn.disabled = false;
+    }
+
+    nextBtn.addEventListener('click', () => {
+      currentQuestion++;
+      if (currentQuestion < quizData.length) {
+        loadQuestion();
+      } else {
+        showScore();
+      }
+    });
+
+    function showScore() {
+      questionEl.textContent = '';
+      optionsEl.innerHTML = '';
+      nextBtn.style.display = 'none';
+      scoreEl.textContent = `You scored ${score} / ${quizData.length} 🎉`;
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
